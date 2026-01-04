@@ -8,6 +8,8 @@ export default function MovieCard({ movie, onSelect }) {
   const [trailerKey, setTrailerKey] = useState(null);
   const [hover, setHover] = useState(false);
 
+  const isDesktop = window.innerWidth > 768;
+
   useEffect(() => {
     async function fetchTrailer() {
       try {
@@ -29,23 +31,28 @@ export default function MovieCard({ movie, onSelect }) {
 
   return (
     <div
-      className={`card ${hover && trailerKey ? "glow" : ""}`}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
+      className={`card ${hover && trailerKey && isDesktop ? "glow" : ""}`}
+      onMouseEnter={() => isDesktop && setHover(true)}
+      onMouseLeave={() => isDesktop && setHover(false)}
       onClick={() => onSelect(movie)}
     >
       {/* POSTER */}
-      <img
-        src={movie.poster_path ? IMG + movie.poster_path : ""}
-        alt={movie.title}
-        className={`card-poster ${hover && trailerKey ? "hide" : ""}`}
-      />
+      {movie.poster_path && (
+        <img
+          src={IMG + movie.poster_path}
+          alt={movie.title}
+          className={`card-poster ${
+            hover && trailerKey && isDesktop ? "hide" : ""
+          }`}
+          loading="lazy"
+        />
+      )}
 
-      {/* TRAILER FULL CARD */}
-      {hover && trailerKey && (
+      {/* TRAILER (DESKTOP ONLY) */}
+      {hover && trailerKey && isDesktop && (
         <iframe
           className="card-trailer"
-          src={`https://www.youtube.com/embed/${trailerKey}?autoplay=1&mute=0&controls=0&modestbranding=1&rel=0`}
+          src={`https://www.youtube.com/embed/${trailerKey}?autoplay=1&mute=1&controls=0&rel=0`}
           allow="autoplay; encrypted-media"
           allowFullScreen
         />

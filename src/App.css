@@ -528,3 +528,156 @@ body {
   font-weight: 600;
   letter-spacing: 0.5px;
 }
+/* ================= MOBILE RESPONSIVE FIX ================= */
+
+/* Tablets & small laptops */
+@media (max-width: 1024px) {
+  .hero {
+    height: 55vh;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+    letter-spacing: 10px;
+  }
+
+  .grid {
+    padding: 40px 24px;
+    gap: 24px;
+  }
+
+  .modal {
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  /* HERO */
+  .hero {
+    height: auto;
+    padding: 120px 16px 80px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    letter-spacing: 6px;
+    animation: none; /* smooth on mobile */
+  }
+
+  .tagline {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  /* SEARCH */
+  .search {
+    width: 100%;
+    padding: 16px 22px;
+    font-size: 16px;
+  }
+
+  .search:focus {
+    transform: none; /* prevent overflow */
+  }
+
+  /* GRID */
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    padding: 28px 16px;
+    gap: 18px;
+  }
+
+  /* CARD */
+  .card:hover {
+    transform: none; /* no hover on mobile */
+  }
+
+  .card img,
+  .card-poster {
+    height: 260px;
+  }
+
+  .rating {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  .info h3 {
+    font-size: 14px;
+  }
+
+  .info p {
+    font-size: 12px;
+  }
+
+  /* MODAL */
+  .modal {
+    grid-template-columns: 1fr;
+    padding: 22px;
+    gap: 20px;
+    border-radius: 24px;
+  }
+
+  .modal img {
+    max-width: 220px;
+    margin: auto;
+  }
+
+  .modal-info h2 {
+    font-size: 24px;
+  }
+
+  .modal-info .overview {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .modal-meta {
+    grid-template-columns: 1fr;
+  }
+
+  /* BUTTONS */
+  .imdb-link,
+  .trailer-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .trailer-btn {
+    margin-left: 0;
+  }
+
+  /* TRAILER */
+  .trailer-box {
+    width: 92%;
+    border-radius: 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    font-size: 12px;
+    padding: 20px 12px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 34px;
+    letter-spacing: 4px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card img,
+  .card-poster {
+    height: 230px;
+  }
+}
